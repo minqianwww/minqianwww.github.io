@@ -1,0 +1,16 @@
+---
+import { SOCIALS, SOCIAL_ICONS } from "../../config";
+import Icon from "../ui/Icon.astro";
+---
+<aside class="sidebar">
+ <a href="/" class="profile-photo-link" aria-label="Minqian Wang homepage"><img src="/images/minqian-wang.jpg" alt="Portrait of Minqian Wang" class="profile-photo" width="144" height="144" loading="eager" decoding="async" /></a>
+ <div class="profile-copy">
+  <a href="/" class="sidebar-name">Minqian Wang</a>
+  <p class="sidebar-role">Computer Engineering</p>
+  <p class="sidebar-info">University of Michigan</p>
+  <p class="sidebar-location">Ann Arbor, Michigan</p>
+ </div>
+ <div class="sidebar-focus"><span class="eyebrow">INTERESTS</span><p>CPU architecture<br />AI accelerators<br />ASIC design</p></div>
+ <div class="sidebar-socials">{SOCIALS.filter(s=>s.isActive).map(s=><a href={s.href} aria-label={s.linkTitle} title={s.linkTitle} target="_blank" rel="noreferrer" class="social-link"><Icon name={SOCIAL_ICONS[s.name]||s.name} size={24}/></a>)}</div>
+ <p class="sidebar-opportunity">Seeking Summer 2027 internships</p>
+</aside>

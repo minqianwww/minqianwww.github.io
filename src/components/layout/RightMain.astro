@@ -1,0 +1,12 @@
+---
+import Navbar from "./Navbar.astro";
+import Footer from "./Footer.astro";
+---
+
+<div class="main-content">
+    <Navbar />
+    <main id="main-content" class="main-body animate-in">
+        <slot />
+    </main>
+    <Footer />
+</div>

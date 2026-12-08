@@ -1,0 +1,7 @@
+---
+import BaseListing from "../../layouts/BaseListing.astro";
+import {getCollection} from "astro:content";
+const order=["systolic-array","riscv-cpu","bcam","gemmini-notes"];
+const entries=(await getCollection("projects")).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+---
+<BaseListing title="Selected projects" subtitle="Hardware design, verification, and architecture exploration." collection="projects" entries={entries}/>
